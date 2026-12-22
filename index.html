@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Vazifa nazorati: ustoz uchun uy vazifasini topshirgan va topshirmagan o‘quvchilarni belgilash sahifasi.">
+<title>Vazifa nazorati</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap">
+<style>
+:root{--em:#0f3d2e;--em2:#0a2c21;--ivory:#f8f2e2;--gold:#c9a24a;--gold2:#e6cb86;--tx:#1b2a22;--mut:#6d7a70;--bd:#e3d6b0;--ok:#1f7a48;--okbg:#dff1e3;--no:#b5382e;--nobg:#fbe9e4;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.4;background-color:var(--em);
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M32 4l6 14 14-6-6 14 14 6-14 6 6 14-14-6-6 14-6-14-14 6 6-14-14-6 14-6-6-14 14 6z' fill='none' stroke='%23c9a24a' stroke-opacity='.22' stroke-width='1.2'/%3E%3Ccircle cx='32' cy='32' r='5' fill='none' stroke='%23c9a24a' stroke-opacity='.22'/%3E%3C/svg%3E")}
+.w{max-width:640px;margin:0 auto;padding:0 14px 28px}
+header{text-align:center;color:var(--gold2);padding:22px 8px 0}
+.bis{font-family:Amiri,"Noto Naskh Arabic",serif;font-size:30px;margin:0;direction:rtl}
+h1{font-family:Amiri,Georgia,serif;font-size:32px;margin:2px 0 0;color:#fff;font-weight:700}
+.sub{margin:2px 0 0;font-size:14px;color:var(--gold2);opacity:.9}
+.mq{display:block;width:100%;max-width:340px;margin:10px auto 14px;height:auto}
+.card{background:var(--ivory);border:1.5px solid var(--gold);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 0 0 4px rgba(201,162,74,.15)}
+label{font-size:13px;color:var(--mut);display:block;margin-bottom:4px}
+input[type=text],input[type=date]{width:100%;padding:11px 12px;font-size:16px;border:1px solid var(--bd);border-radius:10px;background:#fffdf6;color:var(--tx)}
+.row{display:flex;gap:8px}.row>*{flex:1}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px}
+.add{background:var(--em);color:var(--gold2);padding:11px 16px;font-weight:700;flex:0 0 auto}
+.stats{display:flex;gap:8px;margin-top:12px}
+.st{flex:1;text-align:center;border-radius:10px;padding:8px 4px;font-size:13px}
+.st b{display:block;font-size:24px;font-family:Amiri,Georgia,serif}
+.st.a{background:var(--okbg);color:var(--ok)}.st.b{background:var(--nobg);color:var(--no)}.st.c{background:#efe6c8;color:#6b5a22}
+.pic{width:100%;padding:14px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--em2);font-weight:700;font-size:16px;margin-bottom:10px}
+.bar{display:flex;gap:8px;margin-bottom:10px}
+.bar button{flex:1;padding:9px;background:var(--ivory);border:1px solid var(--gold);color:var(--em);font-size:13px;font-weight:600}
+.h{font-size:14px;color:var(--gold2);margin:14px 2px 8px;display:flex;justify-content:space-between}
+.s{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--bd);border-radius:12px;margin-bottom:8px;background:var(--ivory)}
+.s.ok{background:var(--okbg);border-color:var(--ok)}
+.n{flex:1;min-width:0}.n div{font-weight:600;overflow-wrap:anywhere}.n small{color:var(--mut)}
+.t{padding:9px 12px;font-weight:700;font-size:14px;background:var(--nobg);color:var(--no);min-width:116px}
+.s.ok .t{background:var(--ok);color:#fff}
+.x{order:-1;background:transparent;color:var(--mut);font-size:18px;padding:6px 8px}
+.empty{text-align:center;color:var(--gold2);padding:22px 0}
+#mod{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:50;overflow:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 12px calc(16px + env(safe-area-inset-bottom,0px))}
+#mod .in{max-width:640px;margin:0 auto;background:var(--ivory);border-radius:14px;padding:12px}
+#mod img{width:100%;border-radius:8px;display:block}
+#mod p{font-size:14px;color:var(--mut);margin:10px 0}
+#mod .cl{width:100%;padding:11px;background:var(--em);color:var(--gold2);font-weight:700}
+@keyframes drift{to{background-position:64px 64px}}
+@keyframes glow{0%,100%{opacity:.72}50%{opacity:1}}
+@keyframes shine{0%{background-position:120% 0}60%,100%{background-position:-20% 0}}
+@keyframes pop{0%{transform:scale(.97)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+body{animation:drift 40s linear infinite}
+.mq g{animation:glow 4s ease-in-out infinite}
+.pic{background:linear-gradient(110deg,#c9a24a 30%,#f1dc9e 50%,#c9a24a 70%);background-size:220% 100%;animation:shine 5s ease-in-out infinite}
+.s{transition:background .25s,border-color .25s}
+.s.pop{animation:pop .3s ease}
+.t{transition:background .25s,color .25s}
+@media (prefers-reduced-motion:reduce){body,.mq g,.pic,.s.pop{animation:none}}
+.ck{order:1;flex:0 0 auto;width:42px;height:42px;border-radius:50%;border:2.5px solid var(--gold);background:#fffdf6;color:#fff;font-size:24px;line-height:1;font-weight:700;display:grid;place-items:center;padding:0;transition:background .2s,border-color .2s,transform .15s}
+.ck:active{transform:scale(.9)}
+.s.ok .ck{background:var(--ok);border-color:var(--ok)}
+.n{cursor:pointer}
+.s.ok .n div{color:#14532d}
+.lt{display:none;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px;direction:rtl}
+.lt.open{display:grid}
+.lx{display:none;margin-top:8px;font-size:16px}
+.lx.open{display:block}
+.lt button{padding:4px 0;font-family:Amiri,"Noto Naskh Arabic",serif;font-size:26px;line-height:1.5;background:#fffdf6;border:1px solid var(--bd);color:var(--em);border-radius:8px;transition:background .2s,color .2s}
+.lt button.on{background:var(--em);color:var(--gold2);border-color:var(--gold)}
+#l{font-family:Amiri,"Noto Naskh Arabic",serif;font-size:20px;direction:rtl;text-align:right}
+.card .row>div{min-width:0}
+label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+input[type=date],#l{height:48px;min-height:48px;margin:0;display:block;-webkit-appearance:none;appearance:none;line-height:1.2;text-align:left}
+input[type=date]{font-size:16px}
+#l{font-size:20px;direction:ltr;text-align:center}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<p class="bis">بسم الله الرحمن الرحيم</p>
+<h1>Vazifa nazorati</h1>
+<p class="sub">Hifzul Qur’on guruhi</p>
+<svg class="mq" viewBox="0 0 320 90" aria-hidden="true"><g fill="#c9a24a"><path d="M110 90V62C110 40 135 28 160 14C185 28 210 40 210 62V90Z"/><rect x="158" y="2" width="4" height="14"/><rect x="60" y="34" width="14" height="56"/><path d="M58 34L67 8L76 34Z"/><rect x="246" y="34" width="14" height="56"/><path d="M244 34L253 8L262 34Z"/><path d="M76 90V74Q93 58 110 74V90Z"/><path d="M210 74Q227 58 244 74V90H210Z"/><rect x="0" y="86" width="320" height="4"/></g></svg>
+</header>
+
+<div class="card">
+<div class="row">
+<div><label for="d">Dars kuni</label><input type="date" id="d"></div>
+<div><label for="l">Bugungi harflar</label><input type="text" id="l" readonly placeholder="ا ب ت"></div>
+</div>
+<div class="lt" id="lt"></div>
+<input type="text" id="lx" class="lx" placeholder="Bu yerga yozing (masalan: Ba harfi, 2-sahifa)" autocomplete="off">
+<div class="stats">
+<div class="st a"><b id="c1">0</b>topshirdi</div>
+<div class="st b"><b id="c2">0</b>topshirmadi</div>
+<div class="st c"><b id="c3">0</b>jami</div>
+</div>
+</div>
+
+<div class="card">
+<label for="nm">Yangi o‘quvchi (ism familiya)</label>
+<div class="row"><input type="text" id="nm" placeholder="Ism (bir nechta bo‘lsa, vergul bilan)" autocomplete="off"><button class="add" id="ab">Qo‘shish</button></div>
+</div>
+
+<button class="pic" id="pic">🖼 Natijani rasm qilib chiqarish</button>
+<div class="bar">
+<button id="all">Hammasi topshirdi</button>
+<button id="none">Belgilarni tozalash</button>
+</div>
+
+<div class="h"><span>O‘quvchilar</span><span id="hint"></span></div>
+<div id="list"></div>
+<div id="mod"><div class="in"><img id="out" alt="Vazifa natijasi"><p>Rasmni saqlash: rasmni bosib turing va «Rasmni saqlash» ni tanlang (yoki ekran rasmini oling). Keyin guruhga yuborishingiz mumkin.</p><button class="cl" id="cl">Yopish</button></div></div>
+</div>
+
+<script>
+var KEY="vazifa-nazorat-v1";
+var SEED=[];
+var S={students:[],rec:{},note:{}};
+try{var raw=localStorage.getItem(KEY);if(raw){var p0=JSON.parse(raw);if(p0&&p0.students)S=p0;}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+if(!S.students.length&&!S.seeded){S.students=SEED.map(function(n,i){return{id:"s"+i,name:n};});S.seeded=true;save();}
+var d=document.getElementById("d"),l=document.getElementById("l"),nm=document.getElementById("nm"),list=document.getElementById("list");
+function today(){var t=new Date();return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");}
+d.value=today();
+function day(){return S.rec[d.value]||(S.rec[d.value]={});}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function render(){
+ var r=S.rec[d.value]||{};
+ l.value=S.note[d.value]||"";drawLetters();S.extra=S.extra||{};lx.value=S.extra[d.value]||"";
+ var ok=0;
+ S.students.forEach(function(s){if(r[s.id])ok++;});
+ document.getElementById("c1").textContent=ok;
+ document.getElementById("c2").textContent=S.students.length-ok;
+ document.getElementById("c3").textContent=S.students.length;
+ var td=Object.keys(S.rec).filter(function(k){return Object.keys(S.rec[k]).length>0;}).length;
+ document.getElementById("hint").textContent=td+" ta dars belgilangan";
+ if(!S.students.length){list.innerHTML='<div class="empty">Hali o‘quvchi yo‘q. Yuqoridan ism qo‘shing.</div>';return;}
+ list.innerHTML=S.students.map(function(s,i){
+  var n=0;Object.keys(S.rec).forEach(function(k){if(S.rec[k][s.id])n++;});
+  var on=r[s.id];
+  return '<div class="s'+(on?' ok':'')+'"><button class="ck" data-t="'+s.id+'" aria-label="Topshirdi deb belgilash" aria-pressed="'+(on?'true':'false')+'">'+(on?'✓':'')+'</button><div class="n" data-t="'+s.id+'"><div>'+(i+1)+'. '+esc(s.name)+'</div><small>'+(on?'Topshirdi':'Topshirmadi')+', jami '+n+'/'+td+'</small></div>'+
+  '<button class="x" data-x="'+s.id+'" aria-label="O‘chirish">🗑</button></div>';
+ }).join("");
+}
+var AR="ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي".split(" ");
+var lt=document.getElementById("lt"),lx=document.getElementById("lx");
+lx.oninput=function(){S.extra=S.extra||{};S.extra[d.value]=lx.value;save();};
+l.onclick=function(){lt.classList.toggle("open");lx.classList.toggle("open");};
+document.addEventListener("click",function(e){if(!e.target.closest("#lt,#l,#lx")){lt.classList.remove("open");lx.classList.remove("open");}});
+function drawLetters(){var cur=l.value||"";lt.innerHTML=AR.map(function(c){return '<button type="button" data-l="'+c+'" class="'+(cur.indexOf(c)>-1?'on':'')+'">'+c+'</button>';}).join("");}
+lt.onclick=function(e){e.stopPropagation();var b=e.target.closest("[data-l]");if(!b)return;var c=b.getAttribute("data-l"),cur=l.value;var sel=AR.filter(function(x){return cur.indexOf(x)>-1;});var i=sel.indexOf(c);if(i>-1)sel.splice(i,1);else sel.push(c);sel.sort(function(a,b){return AR.indexOf(a)-AR.indexOf(b);});l.value=sel.join(" ");S.note[d.value]=l.value;save();drawLetters();};
+function add(){
+ var parts=nm.value.split(/[,;\n]/).map(function(x){return x.trim().replace(/\s+/g," ");}).filter(Boolean);
+ if(!parts.length)return;
+ parts.forEach(function(v,i){S.students.push({id:"s"+Date.now()+"_"+i+Math.floor(Math.random()*1000),name:v});});
+ nm.value="";save();render();nm.focus();
+}
+document.getElementById("ab").onclick=add;
+nm.onkeydown=function(e){if(e.key==="Enter")add();};
+d.onchange=function(){if(!d.value)d.value=today();render();};
+l.oninput=function(){S.note[d.value]=l.value;save();drawLetters();};
+list.onclick=function(e){
+ var t=e.target.closest("[data-t]"),x=e.target.closest("[data-x]");
+ if(t){var r=day();var id=t.getAttribute("data-t");if(r[id])delete r[id];else r[id]=true;save();render();var el=list.querySelector('[data-t="'+id+'"]');if(el)el.parentNode.classList.add("pop");}
+ if(x){
+  var id2=x.getAttribute("data-x");
+  if(x.getAttribute("data-c")==="1"){
+   S.students=S.students.filter(function(s){return s.id!==id2;});
+   Object.keys(S.rec).forEach(function(k){delete S.rec[k][id2];});
+   save();render();
+  }else{x.setAttribute("data-c","1");x.textContent="Aniqmi?";x.style.color="#b5382e";setTimeout(render,2500);}
+ }
+};
+document.getElementById("all").onclick=function(){var r=day();S.students.forEach(function(s){r[s.id]=true;});save();render();};
+document.getElementById("none").onclick=function(){S.rec[d.value]={};save();render();};
+function rr(g,x,y,w,h,r,f){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();g.fillStyle=f;g.fill();}
+function makeImg(){
+ var r=S.rec[d.value]||{},yes=[],no=[];
+ S.students.forEach(function(s){(r[s.id]?yes:no).push(s.name);});
+ if(!S.students.length){document.getElementById("hint").textContent="Avval o‘quvchi qo‘shing";return;}
+ var note=(S.note[d.value]||"").trim(),extra=((S.extra||{})[d.value]||"").trim(),off=(note||extra)?110:0,W=1080,rows=Math.max(yes.length,no.length,1),H=330+off+rows*64+110;
+ var c=document.createElement("canvas");c.width=W;c.height=H;
+ var g=c.getContext("2d");
+ g.fillStyle="#f8f2e2";g.fillRect(0,0,W,H);
+ g.fillStyle="#0f3d2e";g.fillRect(0,0,W,210);
+ g.fillStyle="#c9a24a";g.fillRect(0,210,W,6);
+ g.textBaseline="middle";g.textAlign="center";
+ g.fillStyle="#e6cb86";g.font="46px Amiri,'Noto Naskh Arabic',serif";g.fillText("بسم الله الرحمن الرحيم",W/2,52);
+ g.fillStyle="#fff";g.font="bold 60px Amiri,Georgia,serif";g.fillText("Uy vazifasi natijasi",W/2,118);
+ var p=d.value.split("-");
+ g.fillStyle="#e6cb86";g.font="30px sans-serif";g.fillText(p[2]+"."+p[1]+"."+p[0],W/2,170);
+ if(note||extra){var main=note||extra,lab=(note&&extra)?"Uyga vazifa: "+extra:(note?"Uyga vazifa harflari":"Uyga vazifa");rr(g,40,232,1000,100,18,"#efe3b8");g.textAlign="center";g.fillStyle="#6b5a22";g.font="28px sans-serif";g.fillText(lab,W/2,258);g.fillStyle="#0f3d2e";var fs=54;do{g.font="bold "+fs+"px Amiri,'Noto Naskh Arabic',serif";fs-=2;}while(g.measureText(main).width>940&&fs>20);g.fillText(main,W/2,306);}
+ g.textAlign="left";
+ var cw=490,xs=[40,550];
+ rr(g,xs[0],245+off,cw,76,16,"#1f7a48");rr(g,xs[1],245+off,cw,76,16,"#b5382e");
+ g.fillStyle="#fff";g.font="bold 36px sans-serif";
+ g.fillText("✓ Topshirdi: "+yes.length,xs[0]+24,284+off);
+ g.fillText("✗ Topshirmadi: "+no.length,xs[1]+24,284+off);
+ function col(arr,x,bg,fg){
+  arr.forEach(function(t0,i){
+   var y=345+off+i*64;
+   rr(g,x,y,cw,54,12,bg);
+   var t=(i+1)+". "+t0,f=30;
+   do{g.font=f+"px sans-serif";f--;}while(g.measureText(t).width>cw-40&&f>14);
+   g.fillStyle=fg;g.fillText(t,x+20,y+28);
+  });
+ }
+ col(yes,xs[0],"#dff1e3","#14532d");
+ col(no,xs[1],"#fbe9e4","#7f1d1d");
+ g.fillStyle="#0f3d2e";g.fillRect(0,H-80,W,80);
+ g.fillStyle="#e6cb86";g.font="28px sans-serif";g.textAlign="center";
+ g.fillText("Jami: "+S.students.length+" ta o‘quvchi",W/2,H-40);
+ document.getElementById("out").src=c.toDataURL("image/png");
+ document.getElementById("mod").style.display="block";
+}
+document.getElementById("pic").onclick=makeImg;
+document.getElementById("cl").onclick=function(){document.getElementById("mod").style.display="none";};
+render();
+</script>
+</body>
+</html>
